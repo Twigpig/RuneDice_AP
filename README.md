@@ -4,7 +4,7 @@ Everything needed to install and use the Rune Dice Archipelago client and world.
 
 ## Requirements
 
-- **Rune Dice** (Steam, Windows)
+- **Rune Dice** (Tested on: Steam/Windows x64 build v1.4.1)
 - **MelonLoader 0.7.x (IL2CPP)** installed into the Rune Dice folder
 - **Archipelago 0.6.x** (built/tested against 0.6.9)
 - Optional: **.NET SDK 6 or newer** only if you want to rebuild the client from `Source/`
