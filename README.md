@@ -4,7 +4,7 @@ Everything needed to install and use the Rune Dice Archipelago client and world.
 
 ## Requirements
 
-- **Rune Dice** (Tested on: Steam/Windows x64 build v1.4.1)
+- **Rune Dice** (built/tested against Steam/Windows x64 build v1.4.1)
 - **MelonLoader 0.7.x (IL2CPP)** installed into the Rune Dice folder
 - **Archipelago 0.6.x** (built/tested against 0.6.9)
 - Optional: **.NET SDK 6 or newer** only if you want to rebuild the client from `Source/`
@@ -80,22 +80,6 @@ The window shows the live connection status. Successful settings are saved to:
 ```
 
 under the `[RuneDiceAP]` section, so they are reused on the next launch.
-
-## Using the connection window
-
-- **Click a field** to focus it, or press **Tab** to move to the next field.
-- **Enter** connects using the current values.
-- **Connect** saves the values, disconnects any old session and connects to the entered server/slot.
-- **Disconnect** stops the current connection and disables automatic reconnecting until you press **Connect** again.
-- **Save** writes the values to the config file without changing the current connection.
-- **Close** hides the window; **F8** toggles it and **Esc** closes it.
-
-The client also:
-- automatically retries/reconnects if the server is unavailable or disconnects
-- adds **Archipelago** items by unlocking the mapped game content
-- applies filler items (coins, healing, max HP, dice upgrade, reroll token)
-- reports locker, Almanac, meta-counter and run-result checks as you play
-- supports the world's optional `death_link` YAML option
 
 ## Player YAML
 
