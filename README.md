@@ -21,8 +21,10 @@ RuneDiceAP_Distribution/
 │   └── UserLibs/
 │       └── Archipelago.MultiClient.Net.dll
 ├── Archipelago/
-│   └── custom_worlds/
-│       └── runedice.apworld
+│   ├── custom_worlds/
+│   │   └── runedice.apworld
+│   └── Players/
+│       └── runedice.yaml          # ready-to-edit player configuration template
 └── Source/
     └── runedice_apworld/          # world + client source, tools, tests and docs
 ```
@@ -95,20 +97,38 @@ The client also:
 - reports locker, Almanac, meta-counter and run-result checks as you play
 - supports the world's optional `death_link` YAML option
 
-## Quick YAML example
+## Player YAML
+
+A ready-to-edit player file is included at:
+
+```
+Archipelago/Players/runedice.yaml
+```
+
+Copy it into your Archipelago `Players/` folder, change `name: Player1` to your slot name, and adjust any options:
 
 ```yaml
-name: RuneDiceAP
+name: Player1
 game: Rune Dice
 
 Rune Dice:
   goal_location: void_circus
   starting_class: rogue
   relic_pool: 30
+  include_enemy_checks: true
+  include_meta_checks: true
+  include_class_wins: true
   death_link: false
 ```
 
-Copy this into your Archipelago `Players/` folder (or use the Archipelago launcher) before generating/hosting a game.
+Option values:
+
+- `goal_location`: `nearby_forest`, `desolate_sands`, `void_circus`
+- `starting_class`: `archer`, `bard`, `druid`, `mage`, `necromancer`, `paladin`, `rogue`, `warrior`
+- `relic_pool`: `0` to `39`
+- `include_enemy_checks`, `include_meta_checks`, `include_class_wins`, `death_link`: `true` or `false`
+
+Then generate/host the game with the Archipelago launcher or `Generate.py`.
 
 ## Troubleshooting
 
