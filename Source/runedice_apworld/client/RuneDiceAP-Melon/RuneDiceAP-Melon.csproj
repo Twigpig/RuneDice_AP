@@ -1,0 +1,80 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <!-- Il2Cppmscorlib does not contain the nullable compiler attributes; they are polyfilled. -->
+    <Nullable>annotations</Nullable>
+    <AssemblyName>RuneDiceAP.Melon</AssemblyName>
+    <RootNamespace>RuneDiceAP</RootNamespace>
+    <Version>1.0.0</Version>
+    <!-- Do not embed the builder's local source/PDB path in the published DLL. -->
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <!-- Copy NuGet dependencies (Archipelago.MultiClient.Net, Newtonsoft.Json) next to the mod. -->
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <!-- Point this at your own installation (defaults to the game folder next to this repo). -->
+    <GameDir Condition="'$(GameDir)' == ''">$(MSBuildProjectDirectory)\..\..\..</GameDir>
+    <MelonDir>$(GameDir)\MelonLoader</MelonDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- MelonLoader 0.6.2+ (IL2CPP). Run the game once with MelonLoader installed to populate Il2CppAssemblies. -->
+    <Reference Include="MelonLoader">
+      <HintPath>$(MelonDir)\net6\MelonLoader.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(MelonDir)\net6\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Il2CppInterop.Runtime">
+      <HintPath>$(MelonDir)\net6\Il2CppInterop.Runtime.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(MelonDir)\Il2CppAssemblies\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Il2Cppmscorlib">
+      <HintPath>$(MelonDir)\Il2CppAssemblies\Il2Cppmscorlib.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(MelonDir)\Il2CppAssemblies\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">
+      <HintPath>$(MelonDir)\Il2CppAssemblies\UnityEngine.IMGUIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>$(MelonDir)\Il2CppAssemblies\UnityEngine.UI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.TextMeshPro">
+      <HintPath>$(MelonDir)\Il2CppAssemblies\Unity.TextMeshPro.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Il2CppUniTask">
+      <HintPath>$(MelonDir)\Il2CppAssemblies\Il2CppUniTask.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Il2CppZenject">
+      <HintPath>$(MelonDir)\Il2CppAssemblies\Il2CppZenject.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Shared Archipelago logic, also used by the BepInEx variant. -->
+    <Compile Include="..\RuneDiceAP\ApClient.cs" Link="ApClient.cs" />
+    <Compile Include="..\RuneDiceAP\GameInterface.cs" Link="GameInterface.cs" />
+    <Compile Include="..\RuneDiceAP\ConnectionMenu.cs" Link="ConnectionMenu.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Archipelago.MultiClient.Net" Version="6.*" />
+  </ItemGroup>
+
+</Project>
