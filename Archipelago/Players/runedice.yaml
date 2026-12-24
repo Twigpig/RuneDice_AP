@@ -1,0 +1,25 @@
+# Rune Dice Archipelago player configuration.
+# Copy this file into your Archipelago Players/ folder, change "name", and generate/host a game.
+
+name: Player1
+game: Rune Dice
+
+Rune Dice:
+  # Goal location whose Act 3 ends the game:
+  #   nearby_forest | desolate_sands | void_circus
+  goal_location: void_circus
+
+  # Class you start with (the other seven are items):
+  #   archer | bard | druid | mage | necromancer | paladin | rogue | warrior
+  starting_class: rogue
+
+  # Number of unlockable relics added to the item pool (0-39).
+  relic_pool: 30
+
+  # Check categories.
+  include_enemy_checks: true
+  include_meta_checks: true
+  include_class_wins: true
+
+  # Optional: send/receive DeathLink deaths between linked players.
+  death_link: false
